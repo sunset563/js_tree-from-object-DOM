@@ -21,7 +21,20 @@ const food = {
 const tree = document.querySelector('#tree');
 
 function createTree(element, data) {
-  // WRITE YOUR CODE HERE
+  const ul = document.createElement('ul');
+
+  element.append(ul);
+
+  for (const f in data) {
+    const li = document.createElement('li');
+
+    ul.append(li);
+    li.textContent = f;
+
+    if (typeof data[f] === 'object') {
+      createTree(li, data[f]);
+    }
+  }
 }
 
 createTree(tree, food);
