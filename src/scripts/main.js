@@ -18,6 +18,12 @@ const food = {
   },
 };
 
+const div = document.createElement('div');
+
+document.body.append(div);
+
+div.setAttribute('id', 'tree');
+
 const tree = document.querySelector('#tree');
 
 function createTree(element, data) {
@@ -31,7 +37,7 @@ function createTree(element, data) {
     ul.append(li);
     li.textContent = f;
 
-    if (typeof data[f] === 'object') {
+    if (typeof data[f] === 'object' && Object.keys(data[f]).length !== 0) {
       createTree(li, data[f]);
     }
   }
